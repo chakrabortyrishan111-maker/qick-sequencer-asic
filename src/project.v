@@ -83,7 +83,7 @@ module qick_sequencer_core (
     // =========================================================================
     // 2. SPI SLAVE LOADER (Receives 16-bit instructions)
     // =========================================================================
-    reg [15:0] spi_shift;
+    reg [14:0] spi_shift;
     reg [3:0]  bit_cnt;
     reg [15:0] imem [0:15];
     reg [3:0]  wr_ptr;
@@ -92,7 +92,7 @@ module qick_sequencer_core (
 
     always @(posedge clk) begin
         if (!rst_n) begin
-            spi_shift <= 16'd0;
+            spi_shift <= 15'd0;
             bit_cnt   <= 4'd0;
             wr_ptr    <= 4'd0;
             run_en    <= 1'b0;
@@ -105,17 +105,17 @@ module qick_sequencer_core (
             if (!cs_active) begin
                 bit_cnt <= 4'd0;
             end else if (sck_rising) begin
-                spi_shift <= {spi_shift[14:0], mosi_sync[1]};
+                spi_shift <= {spi_shift[13:0], mosi_sync[1]};
                 if (bit_cnt == 4'd15) begin
                     bit_cnt <= 4'd0;
-                    if ({spi_shift[14:0], mosi_sync[1]} == 16'hE000) begin
+                    if ({spi_shift, mosi_sync[1]} == 16'hE000) begin
                         wr_ptr <= 4'd0;
                         run_en <= 1'b0;
-                    end else if ({spi_shift[14:0], mosi_sync[1]} == 16'hF000) begin
+                    end else if ({spi_shift, mosi_sync[1]} == 16'hF000) begin
                         run_en    <= 1'b1;
                         start_stb <= 1'b1;
                     end else begin
-                        imem[wr_ptr] <= {spi_shift[14:0], mosi_sync[1]};
+                        imem[wr_ptr] <= {spi_shift, mosi_sync[1]};
                         wr_ptr       <= wr_ptr + 4'd1;
                     end
                 end else begin
