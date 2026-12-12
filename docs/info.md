@@ -1,6 +1,7 @@
 ## How it works
 
-This design is a deterministic 16-bit quantum control pulse sequencer (mini-QICK architecture) hardened for 130 nm CMOS (IHP SG13G2) at a 50 MHz target clock (20 ns timing resolution).
+This design is a deterministic 16-bit quantum control pulse sequencer (mini-QICK architecture) hardened for 130 nm CMOS (IHP SG13CMOS5L) at a 50 MHz target clock 
+ (20 ns timing resolution).
 
 It consists of four synchronous blocks:
 1. **Clock-Domain Crossing (CDC):** Multi-stage flip-flop synchronizers on `spi_sck` (3-FF rising-edge detector), `spi_mosi`, `spi_cs_n`, and `qubit_state` (2-FF each) to safely ingest asynchronous host commands and readout feedback.
